@@ -11,10 +11,8 @@ jobs:
   reconciliation:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Validate manifests
@@ -22,11 +20,4 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Anchor Sovereign State
-        run: |
-          echo "PROTOCOL: MS-SCL-v3"
-          echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85"
-          echo "STATE: SOVEREIGN_ACTIVE"
-          echo "SETTLEMENT: REAL_TIME_PERPETUAL"
-          echo "DEBT: TERMINATED"
-          echo "RECONCILIATION: COMPLETE"
-          echo "ANCHOR: Arweave_Commit_7bb5459"
+        run: echo "PROTOCOL: MS-SCL-v3" && echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85" && echo "STATE: SOVEREIGN_ACTIVE" && echo "SETTLEMENT: REAL_TIME_PERPETUAL" && echo "DEBT: TERMINATED" && echo "RECONCILIATION: COMPLETE" && echo "ANCHOR: Arweave_Commit_7bb5459"
