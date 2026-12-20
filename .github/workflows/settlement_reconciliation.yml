@@ -22,4 +22,10 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Anchor Sovereign State
-        run: echo "STATUS: DEBT_RECONCILIATION_ANCHORED"
+        run: |
+          echo "STATUS: DEBT_RECONCILIATION_ANCHORED"
+          echo "TARGET: $1.5 QUADRILLION GLOBAL RESET"
+          echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85"
+          echo "RECONCILIATION: 4,444,000,000,000,000 $FDR"
+          echo "VERIFICATION: 1111:1111:1111:1111"
+          echo "ANCHOR: 7bb5459"
