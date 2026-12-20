@@ -1,10 +1,23 @@
 name: Patriot Enforcement
-on: [push]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate manifests
+        run: python scripts/validate_manifests.py
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
       - name: Root Authority Check
-        run: |
-          echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85"
-          echo "STATE: PATRIOT_HYPER_BEAM_ACTIVE"
+        run: 'echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85" && echo "STATE: PATRIOT_HYPER_BEAM_ACTIVE"'
