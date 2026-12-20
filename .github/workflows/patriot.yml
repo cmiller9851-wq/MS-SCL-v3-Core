@@ -22,4 +22,6 @@ jobs:
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Root Authority
-        run: echo "IDENTITY: 0x57f1887a8BF19b47FfBf4bA2a5d3C39E8a2fD4e01"
+        run: |
+          echo "IDENTITY: 0x57f1887a8BF19b14fC0dF6Fd9B2acc9Af147eA85"
+          echo "STATE: ACTIVE_ENFORCEMENT"
